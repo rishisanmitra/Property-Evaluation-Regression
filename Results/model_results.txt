@@ -1,0 +1,72 @@
+---------------------------------------
+West Roxbury Property Valuation Results
+---------------------------------------
+
+Dataset: WestRoxburyCat.csv
+Records: 5,802 single-family homes
+Target Variable: TOTAL.VALUE
+
+---------------------------
+Linear Regression (lm) Model
+---------------------------
+Removed Variables: TAX, CAT.VALUE, GROSS.AREA
+Training Sample: 70%
+Testing Sample: 30%
+
+Significant Predictors:
+- LOT.SQFT (p < 0.001)
+- LIVING.AREA (p < 0.001)
+- FLOORS (p < 0.001)
+- ROOMS (p = 0.035)
+- FULL.BATH (p < 0.001)
+- HALF.BATH (p < 0.001)
+- KITCHEN (p < 0.001, negative relationship)
+- FIREPLACE (p < 0.001)
+- REMODEL (Old, Recent categories significant)
+
+Model Performance (Test Data):
+- Correlation (Observed vs Predicted): 0.902
+- RMSE: 43.74
+- MAE: 32.83
+- R² (Training): 0.795
+- Adjusted R²: 0.795
+
+Observed vs Predicted Summary:
+Observed Value Range: 167.6 – 1217.8
+Predicted Value Range: 198.9 – 1072.8
+Mean Observed: 392.4 | Mean Predicted: 393.1
+
+Interpretation:
+The linear model fits the data well, explaining nearly 80% of the variance. 
+It slightly underpredicts very high-value homes but provides stable estimates overall.
+
+-----------------------------
+Regression Tree (rpart) Model
+-----------------------------
+Key Splits: LIVING.AREA, LOT.SQFT, REMODEL
+Interpretability: High
+
+Model Performance (Test Data):
+- RMSE: 57.26
+- MAE: 41.79
+
+Interpretation:
+The regression tree model captures nonlinear relationships and produces intuitive 
+valuation rules but shows higher prediction error compared to the linear regression model.
+
+-----------------
+Model Comparison
+-----------------
+| Model              | Correlation | RMSE  | MAE  | Notes                          |
+|--------------------|-------------|-------|------|--------------------------------|
+| Linear Regression  | 0.90        | 43.74 | 32.83| Strong fit; higher accuracy    |
+| Regression Tree    | 0.85        | 57.26 | 41.79| Easier interpretation          |
+
+Conclusion:
+The Linear Regression model outperformed the Regression Tree in predictive accuracy. 
+For business applications focused on reliable valuation, linear regression is preferred. 
+The regression tree remains useful for generating explainable rules for clients.
+
+---------------------------------------
+End of Results
+---------------------------------------
